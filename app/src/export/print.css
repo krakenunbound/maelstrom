@@ -1,0 +1,174 @@
+/* Task 22: PDF export via the system print dialog (window.print()).
+ *
+ * Only the editor content prints — all app chrome (top bar, PDF pane,
+ * splitter, outline rail, rules panel, toolbars) is hidden, and the flex /
+ * scroll shells unwrap into normal document flow so content can paginate.
+ *
+ * IMPORTANT: every color here is an explicit value, never a CSS variable.
+ * Dark mode (Task 24) swaps the variables on :root[data-theme="dark"], and
+ * print output must ALWAYS be black-on-white regardless of theme.
+ */
+
+@page {
+  margin: 2cm;
+}
+
+@media print {
+  /* The app shell pins everything to 100vh with overflow hidden — undo that
+     or the printout is a single clipped page. */
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  :root {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Hide ALL chrome: only the editor content survives. */
+  .top-bar,
+  .top-banner,
+  #pdf-pane,
+  .split-handle,
+  .outline-rail,
+  .rules-panel,
+  .editor-toolbar,
+  .table-floating-toolbar {
+    display: none !important;
+  }
+
+  /* Unwrap the flex/scroll containers into plain block flow. */
+  .app-shell,
+  .content-row,
+  .split-pane,
+  .pane,
+  #editor-pane,
+  .editor-pane-root,
+  .editor-body,
+  .editor-scroll {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* The page margin comes from @page — drop the screen column padding. */
+  .editor-content {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .editor-content .tiptap {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #000000 !important;
+    background: #ffffff !important;
+    min-height: 0;
+  }
+
+  /* Print-friendly heading sizes; never strand a heading at a page bottom. */
+  .editor-content .tiptap h1,
+  .editor-content .tiptap h2,
+  .editor-content .tiptap h3,
+  .editor-content .tiptap h4 {
+    color: #000000 !important;
+    break-after: avoid;
+    page-break-after: avoid; /* legacy alias, harmless where break-after works */
+    break-inside: avoid;
+  }
+
+  .editor-content .tiptap h1 { font-size: 18pt; }
+  .editor-content .tiptap h2 { font-size: 14.5pt; }
+  .editor-content .tiptap h3 { font-size: 12.5pt; }
+  .editor-content .tiptap h4 { font-size: 11.5pt; }
+
+  .editor-content .tiptap .sidebar-block {
+    border-top: 2px solid #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+    margin: 1.15em 0;
+    padding: 0.55em 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .editor-content .tiptap .read-aloud-block {
+    background: #e4e6f1 !important;
+    border-left: 4px solid #8b95b8 !important;
+    margin: 1.15em 0;
+    padding: 0.65em 0.85em;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .editor-content .tiptap table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .editor-content .tiptap img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .editor-content .tiptap table[data-maelstrom-table-layout="fit"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+  }
+
+  .editor-content .tiptap table[data-maelstrom-table-layout="fit"] col {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .editor-content .tiptap table[data-maelstrom-table-layout="fit"] th,
+  .editor-content .tiptap table[data-maelstrom-table-layout="fit"] td {
+    overflow-wrap: anywhere;
+    padding: 0.28em 0.35em;
+    line-height: 1.15;
+  }
+
+  .editor-content .tiptap table[data-maelstrom-table-layout="fit"] th {
+    white-space: normal;
+  }
+
+  .editor-content .tiptap table[data-maelstrom-table-scale="tiny"] {
+    font-size: 7.5pt;
+  }
+
+  .editor-content .tiptap table[data-maelstrom-table-scale="compact"] {
+    font-size: 9pt;
+  }
+
+  .editor-content .tiptap table[data-maelstrom-table-scale="large"] {
+    font-size: 12pt;
+  }
+
+  .editor-content .tiptap th,
+  .editor-content .tiptap td {
+    border: 1px solid #777777 !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  .editor-content .tiptap th {
+    background: #eeeeee !important;
+  }
+
+  /* Editing affordances have no business on paper. */
+  .editor-content .tiptap .column-resize-handle,
+  .editor-content .tiptap .selectedCell::after,
+  .editor-content .tiptap .image-resize-handle,
+  .editor-content .tiptap .image-resize-reset {
+    display: none !important;
+  }
+}

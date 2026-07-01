@@ -1,0 +1,8 @@
+# MSVC is Tauri's officially supported Windows toolchain and has no path
+# restrictions (GNU's windres can't handle spaces in the path, which this
+# machine's user profile has). Requires the Visual Studio C++ Build Tools
+# (link.exe) — install via:
+#   winget install Microsoft.VisualStudio.2022.BuildTools --override \
+#     "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+[toolchain]
+channel = "stable-x86_64-pc-windows-msvc"

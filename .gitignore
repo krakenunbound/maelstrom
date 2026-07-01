@@ -1,0 +1,13 @@
+*.pdf
+app/tests/fixtures/
+node_modules/
+app/src-tauri/target/
+dist/
+*.log
+
+# Built app + installers (distributed via the drive, not git)
+/release/
+# Timestamped working-file backups
+/backups/
+# Scratch debug screenshots
+/tmp-*.png
